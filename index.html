@@ -8,13 +8,14 @@
         * { margin: 0; padding: 0; box-sizing: border-box; }
         body {
             min-height: 100vh;
+            --art-w: min(100vw, calc(100vh * 5 / 3));
+            --art-x: calc((100vw - var(--art-w)) / 2);
             background-color: #6a6d72;
-            background-image: url('TitleBackground.png'),
-                linear-gradient(180deg, #a2a5a9 0%, #93969a 45%, #6a6d72 80%, #5c5f63 100%);
-            background-size: contain, cover;
-            background-position: top center, center;
-            background-attachment: fixed, fixed;
-            background-repeat: no-repeat, no-repeat;
+            background-image: linear-gradient(180deg, #a2a5a9 0%, #93969a 45%, #6a6d72 80%, #5c5f63 100%);
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            background-repeat: no-repeat;
             font-family: 'Patrick Hand', cursive, Arial, sans-serif;
             display: flex;
             flex-direction: column;
@@ -25,6 +26,21 @@
             color: white;
             text-shadow: 2px 2px 6px rgba(0,0,0,0.8);
             position: relative;
+        }
+        /* Рисунок: тот же размер contain, края плавно растворяются в градиенте */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: var(--art-w);
+            height: min(100vh, calc(100vw * 3 / 5));
+            background: url('TitleBackground.png') center / 100% 100% no-repeat;
+            -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 90px, #000 calc(100% - 90px), transparent 100%);
+            mask-image: linear-gradient(90deg, transparent 0, #000 90px, #000 calc(100% - 90px), transparent 100%);
+            pointer-events: none;
+            z-index: -1;
         }
         .lang-switch {
             position: fixed;
@@ -332,7 +348,15 @@
             .disclaimer { font-size: 0.6rem; }
         }
         @media (max-width: 700px) {
-            body { align-items: center; padding: 16px; }
+            body {
+                align-items: center;
+                padding: 16px;
+                background-image: linear-gradient(180deg, #6f7276 0%, #63666a 100%);
+            }
+            body::before {
+                -webkit-mask-image: linear-gradient(180deg, #000 0, #000 calc(100% - 40px), transparent 100%);
+                mask-image: linear-gradient(180deg, #000 0, #000 calc(100% - 40px), transparent 100%);
+            }
             .lang-switch { top: 10px; right: 10px; padding: 3px 8px; }
             .lang-option { font-size: 0.9rem; padding: 3px 10px; }
             .volume-control { top: 55px; right: 8px; padding: 4px 8px; }
@@ -352,6 +376,18 @@
             .banned-content { padding: 25px 20px; }
             .banned-content h2 { font-size: 1.6rem; }
             .banned-list-item { font-size: 1.2rem; padding: 10px 15px; }
+        }
+        /* Выравнивание содержимого по границам рисунка на широких экранах */
+        @media (min-width: 1101px) {
+            .main-center, .footer-row, .gallery-container,
+            .content, .cards-container, .games-row, .btn-back,
+            body > .btn, body > .disclaimer { margin-left: var(--art-x); }
+            .main-center, .footer-row { max-width: calc(var(--art-w) * 0.72 - 24px); }
+            .gallery-container { max-width: min(600px, calc(var(--art-w) - 48px)); }
+            .content { max-width: min(620px, calc(var(--art-w) - 48px)); }
+            .cards-container { max-width: calc(var(--art-w) - 48px); }
+            .games-row { max-width: calc(var(--art-w) - 48px); }
+            .lang-switch, .volume-control { right: calc(15px + var(--art-x)); }
         }
     </style>
     <link href="https://fonts.googleapis.com/css2?family=Patrick+Hand&display=swap" rel="stylesheet">
@@ -389,7 +425,7 @@
         <a href="steam.html" class="btn" id="btnSteam">We n Steam</a>
         <a href="game.html" class="btn" id="btnGame">Game</a>
         <button class="btn" id="btnGallery">Галерея</button>
-        <a href="https://youtu.be/FoO7Pmx0bE4?t=35&si=R-p12y9KZTaxPE7p" target="_blank" class="btn btn-rickroll" id="btnRickroll">Rickroll</a>
+                <a href="https://youtu.be/FoO7Pmx0bE4?t=35&si=R-p12y9KZTaxPE7p" target="_blank" class="btn btn-rickroll" id="btnRickroll">Rickroll</a>
     </div>
 
     <div class="footer-row">
